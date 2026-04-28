@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WestSky Apartments</title>
+<link rel="stylesheet" href="basera-add.css">
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#d8cab0;
+    color:#23283c;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:70px;
+    background:#191b2a;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.nav-menu{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.nav-menu li a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+}
+
+.nav-menu li a.active,
+.nav-menu li a:hover{
+    color:#7b7cff;
+}
+
+.logo img{
+    height:50px;
+}
+
+.btn-call{
+    background:#7b7cff;
+    color:#fff;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* MAIN LAYOUT */
+.container{
+    max-width:1200px;
+    margin:120px auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:40px;
+    padding:0 20px;
+}
+
+.left-content{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* HERO */
+.hero{
+    height:420px;
+    border-radius:16px;
+    background: url('images/supriyaheights.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:flex;
+    align-items:flex-end;
+    padding:25px;
+}
+
+.hero-overlay h1{
+    color:#fff;
+    font-size:32px;
+}
+
+/* PRICE CARD */
+.price-card{
+    position:relative;
+    top:-40px;   /* moves it up onto image */
+    left:20px;
+   /* slight left spacing */
+    
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    width:fit-content;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.price{
+    color:#7b7cff;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* TABS */
+.tabs{
+    display:flex;
+    gap:30px;
+    border-bottom:2px solid #ddd;
+}
+
+.tab{
+    padding:10px 0;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.tab.active{
+    color:#7b7cff;
+    border-bottom:3px solid #7b7cff;
+}
+
+/* SECTION */
+.section{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.section h3{
+    margin-top:25px;
+    margin-bottom:10px;
+}
+
+.section hr{
+    border:none;
+    border-top:1px solid #eee;
+    margin:25px 0;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* SIDEBAR */
+.sidebar{
+    position:sticky;
+    top:100px;
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    height:fit-content;
+}
+
+.sidebar h2{
+    margin-bottom:10px;
+}
+
+.sidebar input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+.sidebar button{
+    width:100%;
+    padding:14px;
+    background:#7b7cff;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.sidebar button:hover{
+    background:#5a5cff;
+}
+/* FLOOR */
+.building{
+    position:relative;
+}
+
+.building img{
+    width:100%;
+    border-radius:10px;
+}
+
+.floor-layer{
+    position:absolute;
+    left:0;
+    width:100%;
+    height:20%;
+    cursor:pointer;
+}
+
+.floor-layer:hover{
+    background:rgba(123,124,255,0.3);
+}
+.floor-dropdown{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+    width:200px;
+}
+
+.floor-scroll{
+    max-height:500px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+.floor-block img{
+    width:100%;
+    border-radius:10px;
+}
+.floor-dropdown{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+    width:200px;
+}
+.viewer{
+    height:300px;
+    background:#ddd;
+    border-radius:10px;
+    margin-top:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.viewer img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* SIMILAR PROPERTIES */
+.cards{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    width:100%;
+}
+
+.card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.card img{
+    width:45%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card div{
+    padding:20px;
+    flex:1;
+}
+
+.card h4{
+    margin-bottom:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="images/baseralogo.jpg">
+    </div>
+
+    <ul class="nav-menu">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="home.html#about">About</a></li>
+        <li><a href="home.html#properties">Properties</a></li>
+        <li><a href="home.html#contact">Contact</a></li>
+    </ul>
+
+    <button class="btn-call">+91 456367272</button>
+</header>
+
+<div class="container">
+
+<!-- LEFT -->
+<div class="left-content">
+
+<div class="hero">
+    
+    <div class="hero-overlay">
+        <h1>Supriya Heights</h1>
+    </div>
+</div>
+
+<div class="price-card">
+    <div class="price">₹ 3.5 Cr Onwards</div>
+    <p>Powai , Mumbai</p>
+</div>
+
+<div class="tabs">
+    <div class="tab active" onclick="showTab('overview', this)">Overview</div>
+    <div class="tab" onclick="showTab('floor', this)">Floor Plan</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="section">
+
+<h2>About Supriya Heights</h2>
+<p>Premium residential project with world-class amenities designed for modern urban living.</p>
+
+<div class="grid" style="margin-top:20px;">
+<div>
+<p><b>Floors:</b> 30</p>
+<p><b>Status:</b> Under Construction</p>
+</div>
+<div>
+<p><b>Possession:</b> 2027</p>
+<p><b>RERA:</b> PXXXX</p>
+</div>
+</div>
+
+<hr>
+
+<h3>Location</h3>
+<iframe src="https://maps.google.com/maps?q=mumbai&output=embed" width="100%" height="300" style="border-radius:10px;border:none;"></iframe>
+
+<hr>
+
+<h3>EMI Calculator</h3>
+
+<input type="range" id="loanRange" min="100000" max="50000000" value="1000000">
+<p>Loan: ₹ <span id="loanVal">1000000</span></p>
+
+<input type="range" id="rateRange" min="5" max="15" value="8">
+<p>Interest: <span id="rateVal">8</span>%</p>
+
+<input type="range" id="yearRange" min="1" max="30" value="20">
+<p>Tenure: <span id="yearVal">20</span> years</p>
+
+<p id="emi2"></p>
+<p id="total2"></p>
+
+<hr>
+
+<h3>Amenities</h3>
+<p>✔ Swimming Pool ✔ Gym ✔ Parking ✔ Security</p>
+
+<hr>
+
+<h3>Project Description</h3>
+<p>
+Supriya Heights is a premium residential development offering luxurious living spaces with modern amenities and excellent connectivity.
+</p>
+
+</div>
+
+<!-- FLOOR -->
+<div id="floor" class="section" style="display:none;">
+
+<h2>Floor Plans</h2>
+
+<!-- DROPDOWN HERE -->
+<select onchange="goToFloor(this.value)" class="floor-dropdown">
+    <option value="">Select Floor</option>
+
+    <option value="ground">Ground Floor</option>
+
+    <option value="f7">Floors 7 & 14</option>
+
+    <option value="f1">Floors 1–4</option>
+</select>
+<!-- SCROLLABLE FLOOR PLANS -->
+<div class="floor-scroll">
+
+    <!-- GROUND -->
+    <div id="ground" class="floor-block">
+        <h3>Ground Floor</h3>
+        <img src="images/westskyground.png">
+    </div>
+        <!-- LOWER FLOORS -->
+    <div id="f1" class="floor-block">
+        <h3>Floors 1–6</h3>
+        <img src="images/westskyflr16,813.1518.png"> <!-- or change if you get actual plan -->
+    </div>
+      <div id="f7" class="floor-block">
+        <h3>Floors 7 & 14</h3>
+        <img src="images/westskyflr7,14.png">
+    </div>
+       
+   
+
+</div>
+
+<!-- SIMILAR -->
+<div class="section">
+<h2>Similar Properties</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="images/krishnaapartment.jpg">
+<div>
+<h4>Krishna Apartments</h4>
+<p>₹ 92 Lacs</p>
+</div>
+</div>
+
+<div class="card">
+<img src="images/supriyaheights.jpg">
+<div>
+<h4>Supriya Heights</h4>
+<p>₹ 1.4 Cr</p>
+</div>
+</div>
+
+<div class="card">
+<img src="images/allurevilla.jpg">
+<div>
+<h4>Atmosphere</h4>
+<p>₹ 1.27 Cr</p>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>Enquire Now</h2>
+    <p style="margin-bottom:15px;">Get best deals & offers</p>
+
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <input type="text" placeholder="Phone Number">
+
+    <button>Request Callback</button>
+
+    <hr style="margin:20px 0;">
+
+    <h3>Why Contact Us?</h3>
+    <ul style="font-size:14px; line-height:1.8;">
+        <li>✔ Best Price Guarantee</li>
+        <li>✔ Free Site Visit</li>
+        <li>✔ Expert Guidance</li>
+    </ul>
+
+</div>
+</div>
+
+<script>
+
+function showTab(tab, el){
+    document.getElementById('overview').style.display='none';
+    document.getElementById('floor').style.display='none';
+    document.getElementById(tab).style.display='block';
+
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function changeFloor(img){
+    document.getElementById('viewer').innerHTML = `<img src="images/${img}">`;
+}
+
+function calcEMI2(){
+    let P = loanRange.value;
+    let r = rateRange.value/1200;
+    let n = yearRange.value*12;
+
+    let emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+    let total = emi*n;
+
+    loanVal.innerText = P;
+    rateVal.innerText = rateRange.value;
+    yearVal.innerText = yearRange.value;
+
+    emi2.innerText = "Monthly EMI: ₹ " + Math.round(emi);
+    total2.innerText = "Total Interest: ₹ " + Math.round(total-P);
+}
+
+loanRange.oninput = rateRange.oninput = yearRange.oninput = calcEMI2;
+
+calcEMI2();
+function goToFloor(id){
+    if(!id) return;
+    document.getElementById(id).scrollIntoView({
+        behavior: 'smooth'
+    });
+}
+
+</script>
+<script src="shared.js"></script>
+<script src="basera-add.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basera Realtors | Villa</title>
+ <link rel="icon" type="image/x-icon" href="/images/baseralogo.jpg">
+<link rel="stylesheet" href="basera-add.css">
+<style>
+
+/* ================= GLOBAL ================= */
+html{
+    scroll-behavior:smooth;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+    background:#d8cab0;
+    color:#23283c;
+}
+
+/* ================= NAVBAR ================= */
+header.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 8%;
+    position:fixed;
+    top:0;
+    width:100%;
+    height:75px;
+    background: #191b2a ;
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+
+    .logo img{
+            height: 60px;
+        }
+
+
+.nav-menu{
+    list-style:none;
+    display:flex;
+    gap:35px;
+}
+
+.nav-menu li{
+    position:relative;
+}
+
+.nav-menu li a{
+    text-decoration:none;
+    color:#f2f1ef;
+    font-weight:600;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.nav-menu li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:#7b7cff;
+    transition:0.3s;
+}
+
+.nav-menu li a:hover{
+    color:#7b7cff;
+}
+
+.nav-menu li a:hover::after{
+    width:100%;
+}
+
+.btn-call{
+    background:#7b7cff;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-call:hover{
+    background:#5a5ed1;
+    transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+.listing-hero{
+    margin-top:120px;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.listing-hero h1{
+    font-size:38px;
+}
+
+.listing-hero p{
+    color:#555;
+    margin-top:10px;
+}
+
+/* ================= PROPERTY GRID ================= */
+.apartment-grid{
+    width:90%;
+    margin:80px auto 150px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:100px 40px;
+}
+
+.property{
+    position:relative;
+}
+
+/* IMAGE */
+.property-img{
+    position:relative;
+}
+
+.property-img img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+/* OFFER RIBBON */
+.offer{
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:#ff5c3a;
+    color:#fff;
+    padding:8px 18px;
+    font-size:12px;
+    font-weight:bold;
+    border-radius:20px;
+    letter-spacing:1px;
+}
+
+/* FLOATING INFO */
+.property-content{
+    position:absolute;
+    bottom:-70px;
+    left:50%;
+    transform:translateX(-50%);
+    width:85%;
+    background:#f2f1ef;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.property:hover .property-content{
+    transform:translateX(-50%) translateY(-5px);
+}
+
+.property-content h3{
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.location{
+    font-size:14px;
+    color:#777;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:18px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.meta{
+    display:flex;
+    gap:20px;
+    font-size:14px;
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* ENQUIRE LINK */
+.enquire{
+    text-decoration:none;
+    font-weight:bold;
+    color:#ff5c3a;
+    font-size:14px;
+    letter-spacing:0.5px;
+    transition:0.3s;
+}
+
+.enquire:hover{
+    letter-spacing:1px;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#191b2a;
+    color:#f2f1ef;
+    padding:70px 8% 30px 8%;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:60px;
+    margin-bottom:40px;
+}
+
+.footer h2{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.footer h4{
+    margin-bottom:20px;
+}
+
+.footer p{
+    font-size:14px;
+    color:#ccc;
+    margin-bottom:8px;
+}
+
+.footer-links a{
+    display:block;
+    text-decoration:none;
+    color:#ccc;
+    margin-bottom:10px;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#7b7cff;
+    transform:translateX(5px);
+}
+
+.footer-bottom{
+    text-align:center;
+    padding-top:20px;
+    border-top:1px solid #333;
+    font-size:13px;
+    color:#aaa;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1000px){
+    .apartment-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+    .apartment-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+    
+
+<header class="navbar">
+     <div class="logo">
+                <a href="#home">
+                    <img src="images/baseralogo.jpg" alt="Basera Realtors Logo">
+                </a>
+            
+        </div>
+    
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="home.html#about">About Us</a></li>
+            <li><a href="home.html#properties">Properties</a></li>
+            <li><a href="home.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <button class="btn-call">+91 456367272</button>
+</header>
+
+<section class="listing-hero">
+    <h1>Luxury Villa</h1>
+    <p>Discover the perfect luxury villa in Mumbai</p>
+</section>
+
+<section class="apartment-grid">
+
+    <!-- 1 -->
+    <div class="property">
+        <div class="property-img">
+            <span class="offer">OFFERS</span>
+            <img src="images/Willow creek.jpeg">
+        </div>
+        <div class="property-content">
+            <h3>Willow Creek Villa</h3>
+            <p class="location">Lonavala , Maharashtra</p>
+            <h4 class="price">Rs. 15 Cr Onwards</h4>
+            <div class="meta">
+                <span>Modern 3 BHK</span>
+                <span>1200 Sq ft</span>
+            </div>
+            <a href="willowcreek.html" class="enquire">ENQUIRE NOW →</a>
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="property">
+        <div class="property-img">
+            <span class="offer">OFFERS</span>
+            <img src="images/Serendipity.jpeg">
+        </div>
+        <div class="property-content">
+            <h3>Serendipity Villa</h3>
+            <p class="location">Mahabaleshwar, Maharashtra</p>
+            <h4 class="price">Rs. 12 Cr Onwards</h4>
+            <div class="meta">
+    
+                <span>5000 Sq ft</span>
+            </div>
+            <a href="serendipity.html" class="enquire">ENQUIRE NOW →</a>
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="property">
+        <div class="property-img">
+            <span class="offer">OFFERS</span>
+            <img src="images/Wildflower.jpeg">
+        </div>
+        <div class="property-content">
+            <h3>Wildflower Villa</h3>
+            <p class="location">Pune, Maharashtra</p>
+            <h4 class="price">Rs. 8 Cr Onwards</h4>
+            <div class="meta">
+        
+                <span>2260 Sq ft</span>
+            </div>
+            <a href="wildflower.html" class="enquire">ENQUIRE NOW →</a>
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="property">
+        <div class="property-img">
+            <span class="offer">OFFERS</span>
+            <img src="images/Hearthstone.jpeg">
+        </div>
+        <div class="property-content">
+            <h3>Hearthstone Villa</h3>
+            <p class="location">Mahabaleshwar, Maharashtra</p>
+            <h4 class="price">Rs. 10 Cr Onwards</h4>
+            <div class="meta">
+                
+                <span>2100Sq ft</span>
+            </div>
+            <a href="hearrthstone.html" class="enquire">ENQUIRE NOW →</a>
+        </div>
+    </div>
+
+   
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div>
+            <h2>Basera Realtors</h2>
+            <p>Helping you find premium homes with trust and transparency.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Properties</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div>
+            <h4>Contact</h4>
+            <p>Mumbai, India</p>
+            <p>+91 456367272</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Basera Realtors. All Rights Reserved.
+    </div>
+</footer>
+<script src="shared.js"></script>
+<script src="basera-add.js"></script>
+</body>
+</html>

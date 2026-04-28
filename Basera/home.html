@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basera Realtors</title>
+    <link rel="icon" type="image/x-icon" href="/images/baseralogo.jpg">
+    <link rel="stylesheet" href="basera-add.css">
+    <style>
+        html{
+            scroll-behavior: smooth;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body{
+            background-color: #d8cab0;
+            color: #23283c;
+        }
+        header.navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #191b2a;
+            padding: 14px 8%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+      
+       .nav-menu{
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .nav-menu li a{
+            text-decoration: none;
+            color: #f2f1ef;
+            font-weight: 600;
+            transition: color 0.3s ease;
+
+        }
+        .nav-menu li a:hover,
+        .nav-menu li a.active{
+            color: #7b7cff;
+        }
+        .btn-call{
+            background-color: #7b7cff;
+            color: #f2f1ef;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .logo img{
+            height: 60px;
+        }
+        .hero{
+            width: 100%;
+            min-height: 70vh;
+            margin-top: 70px;
+            background: linear-gradient(rgba(0,0,0,0.25),rgba(0,0,0,0.25)),url(
+                "images/hero.jpeg") no-repeat center center/cover;
+                background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            
+            border-radius: 25px;
+        }
+        .hero h1{
+            color: #f2f1ef;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .search{
+            display: flex;
+            background: #f2f1ef;
+            border-radius: 50px;
+            padding: 10px;
+            width: 500px;
+            justify-content: center;
+            align-items: center;
+        }
+        .search input{
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 50px;
+            
+        }
+        .search button{
+            background-color: #7b7cff;
+            color: #f2f1ef;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+        .categories{
+            background: #f2f1ef;
+            width: 90%;
+            margin: -80px auto 60px auto;
+            padding: 30px 40px;
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .categories h2{
+            margin-bottom: 20px;
+            font-size: 32px;
+            text-align: center;
+        }
+        .category-list{
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .categories-item{
+            flex: 1 ;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .category-item img{
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+        .category-item h3{
+            font-size: 20px;
+            margin-top: 12px;
+            color: #23283c;
+        }
+        .categories-item:hover{
+            transform: translateY(-10px);
+            transition: 0.3s ease;
+        }
+      .about{
+    width: 90%;
+    margin: 60px auto;
+    display: flex;
+    gap: 60px;
+    padding: 50px;
+    background: #f2f1ef;
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    align-items: center;
+}
+
+/* LEFT SIDE */
+.about-left{
+    flex: 1;
+    text-align: left;
+}
+
+.about-left h2{
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-left p{
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #191b2a;
+}
+
+/* STATS */
+.stats{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat-item{
+    background: #23283c;
+    padding: 22px;
+    border-radius: 15px;
+}
+
+.stat-item h3{
+    font-size: 28px;
+    color: #7b7cff;
+}
+
+.stat-item p{
+    color: #f2f1ef;
+    font-size: 14px;
+}
+
+/* highlighted card */
+.stat-item.highlight{
+    background: #23283c;
+}
+
+.stat-item.highlight h3,
+.stat-item.highlight p{
+    color: #7b7cff;
+}
+
+/* RIGHT SIDE IMAGE */
+.about-right{
+    flex: 1;
+    height: 460px;
+    border-radius: 20px;
+    background: url("images/aboutus.jpg") no-repeat center center/cover;
+}
+.services{
+    width: 90%;
+    margin: 80px auto;
+    text-align: center;
+}
+.services h2{
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+.service-list{
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+.service-list li{
+    flex: 1;
+    padding: 20px 10px;
+}
+.service-list img{
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+.service-list h4{
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #23283c;
+}
+.service-list p{
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+.service-list li:hover{
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+}
+.properties{
+    width: 90%;
+    margin: 80px auto;
+    text-align: center;
+}
+.properties h2{
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+.Property-items{
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+.Property-items li{
+    flex: 1;
+    text-align: left;
+}
+.Property-items img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+.Property-items h4{
+    font-size: 20px;    
+    margin-bottom: 8px;
+    color: #23283c;
+}
+.Property-items p{
+    font-size: 16px;
+    color: #666;
+}
+.Property-items li:hover{
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+}
+.contact{
+    width: 90%;
+    margin: 80px auto;
+    text-align: center;
+}
+.contact h2{
+    font-size: 32px;            
+    margin-bottom: 40px;
+}
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;    
+}
+.contact-form input,        
+.contact-form textarea{
+    width: 60%;     
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+.contact-form button{
+    background-color: #7b7cff;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease; 
+}
+.contact-form button:hover{ 
+    background-color: #5a5ed1;
+}
+.footer{
+    background-color: #191b2a;
+    color: #f2f1ef;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 60px;
+}
+    </style>
+</head>
+<body>
+    
+    <header class="navbar">
+        
+            <div class="logo">
+                <a href="#home">
+                    <img src="images/baseralogo.jpg" alt="Basera Realtors Logo">
+                </a>
+            
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            </nav>
+            
+                <button class="btn-call">+91 456367272</button>
+        
+       
+    </header>
+    <section class="hero" >
+        <div class="hero-content">
+        <h1>Find ur own Basera</h1>
+            <div class="search">
+                <input type="text" placeholder="Search for properties...">
+                <button>🔍</button>
+            </div>
+        </div>
+        </section>
+        <section class="categories" id="categories">
+            <h2>Property Categories</h2>
+            <div class="category-list">
+                <div class="category-item">
+                  <a href="apartments.html"><img src="images/krishnaapartment.jpg" alt="Apartments"></a>  
+                    <h3>Apartments</h3>
+                </div>
+                <div class="category-item">
+                   <a href="villa.html"><img src="images/allurevilla.jpg" alt="Villas"></a>
+                    <h3>Villas</h3>
+                </div>
+                <div class="category-item">
+                    <img src="images/office.png" alt="Offices">
+                    <h3>Offices</h3>
+                </div>
+                <div class="category-item">
+                    <img src="images/sunheights.jpg" alt="Duplex & Triplex">
+                    <h3>Duplex & Triplex</h3>
+                </div>
+            </div>
+        </section>
+       <section class="about" id="about">
+    <div class="about-left">
+        <h2>About Us</h2>
+        <p>
+            Basera Realtors is a premier real estate company dedicated to helping you find your perfect home.
+            With years of experience in the industry, we pride ourselves on our commitment to customer
+            satisfaction and our extensive portfolio of properties.
+        </p>            
+
+        <div class="stats">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Properties Sold</p>
+            </div>
+            <div class="stat-item highlight">
+                <h3>300+</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Awards Won</p>
+            </div>
+            <div class="stat-item">
+                <h3>20+</h3>
+                <p>Years of Experience</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-right"></div>
+</section>
+
+        <section class="services" id="services">
+            <h2>Our Services</h2>
+            <ul class="service-list">
+                <li>
+                    <img src="images/propertytax.jpg" alt="Property Tax Assistance">
+                    <h4>Affordable Property Taxes</h4>
+                    <p>Transparent and cost efficient pricing</p>
+                    </li>
+                <li>
+                    <img src="images/quality.jpg" alt="Quality Properties">
+                    <h4>Guaranteed quality Homes</h4>
+                    <p>Verified properties with quality assurance</p>
+                    </li>
+                <li>
+                    <img src="images/fast.jpg" alt="fast process">
+                    <h4>Fast and Easy Process</h4>
+                    <p>Quick and hassle-free transactions</p>
+                </li>
+                <li>
+                    <img src="images/insurance.jpg" alt="Property Insurance">
+                        <h4>Property Insurance</h4>
+                    <p>Comprehensive coverage for your peace of mind</p>
+                </li>
+             </ul>
+             </section>
+             <section class="properties" id="properties">
+            <h2>Featured Properties</h2>
+            <ul class="Property-items">
+                <li>
+                    <img src="images/allurevilla.jpg" alt="allurevilla">
+                    <h4>Allure Villa</h4>
+                    <p>Modern luxury duplex design - &#8377;25 cr</p>
+                </li>
+                <li>
+                    <img src="images/glamor.jpg" alt="glamor">
+                    <h4>Glamor Apartment</h4>
+                    <p>Premium luxury high-rise - &#8377;5 cr</p>
+                </li>
+                <li>
+                    <img src="images/supriyaheights.jpg" alt="supriyaheights">
+                    <h4>Supriya Heights</h4>
+                    <p>Street-facing commercial lobby - &#8377;3.5 cr</p>
+            </ul>
+             </section>
+             <section class="contact" id="contact">
+            <h2>Contact Us</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 Basera Realtors. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+
+
+
+
+             
+    <script src="shared.js"></script> 
+    <script src="basera-add.js"></script>      
+</body>
+</html>

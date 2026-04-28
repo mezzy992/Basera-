@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearthstone Villa</title>
+<link rel="stylesheet" href="basera-add.css">
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#d8cab0;
+    color:#23283c;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:70px;
+    background:#191b2a;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.nav-menu{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.nav-menu li a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+}
+
+.nav-menu li a.active,
+.nav-menu li a:hover{
+    color:#7b7cff;
+}
+
+.logo img{
+    height:50px;
+}
+
+.btn-call{
+    background:#7b7cff;
+    color:#fff;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* MAIN LAYOUT */
+.container{
+    max-width:1200px;
+    margin:120px auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:40px;
+    padding:0 20px;
+}
+
+.left-content{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* HERO */
+.hero{
+    height:420px;
+    border-radius:16px;
+    background: url('images/Hearthstone.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:flex;
+    align-items:flex-end;
+    padding:25px;
+}
+
+.hero-overlay h1{
+    color:#fff;
+    font-size:32px;
+}
+
+/* PRICE CARD */
+.price-card{
+    position:relative;
+    top:-40px;
+    left:20px;
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    width:fit-content;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.price{
+    color:#7b7cff;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* TABS */
+.tabs{
+    display:flex;
+    gap:30px;
+    border-bottom:2px solid #ddd;
+}
+
+.tab{
+    padding:10px 0;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.tab.active{
+    color:#7b7cff;
+    border-bottom:3px solid #7b7cff;
+}
+
+/* SECTION */
+.section{
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.section h3{
+    margin-top:25px;
+    margin-bottom:10px;
+}
+
+.section hr{
+    border:none;
+    border-top:1px solid #eee;
+    margin:25px 0;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* SIDEBAR */
+.sidebar{
+    position:sticky;
+    top:100px;
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+    height:fit-content;
+}
+
+.sidebar h2{
+    margin-bottom:10px;
+}
+
+.sidebar input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+.sidebar button{
+    width:100%;
+    padding:14px;
+    background:#7b7cff;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.sidebar button:hover{
+    background:#5a5cff;
+}
+
+/* FLOOR PLAN */
+.floor-block img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* SIMILAR PROPERTIES */
+.cards{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    width:100%;
+}
+
+.card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.card img{
+    width:45%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card div{
+    padding:20px;
+    flex:1;
+}
+
+.card h4{
+    margin-bottom:5px;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+.floor-scroll{
+    height:500px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+    padding-right:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        position:relative;
+        top:0;
+    }
+
+    .card{
+        flex-direction:column;
+    }
+
+    .card img{
+        width:100%;
+        height:220px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="images/baseralogo.jpg" alt="Logo">
+    </div>
+
+    <ul class="nav-menu">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="home.html#about">About</a></li>
+        <li><a href="home.html#properties">Properties</a></li>
+        <li><a href="home.html#contact">Contact</a></li>
+    </ul>
+
+    <button class="btn-call">+91 456367272</button>
+</header>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left-content">
+
+        <div class="hero">
+            <div class="hero-overlay">
+                <h1>Hearthstone Villa</h1>
+            </div>
+        </div>
+
+        <div class="price-card">
+            <div class="price">₹ 15 Cr Onwards</div>
+            <p>Mahabaleshwar, Maharashtra</p>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('overview', this)">Overview</div>
+            <div class="tab" onclick="showTab('floor', this)">Floor Plan</div>
+        </div>
+
+        <!-- OVERVIEW -->
+        <div id="overview" class="section">
+
+            <h2>About Hearthstone Villa</h2>
+            <p>Hearthstone Villa offers luxurious living in Mahabaleshwar with elegant design and serene surroundings.
+</p>
+
+            <div class="grid" style="margin-top:20px;">
+                <div>
+                    <p><b>Configuration:</b> Modern 3 BHK</p>
+                    <p><b>Status:</b> Ready to Move</p>
+                </div>
+                <div>
+                    <p><b>Area:</b> 1200 Sq ft</p>
+                    <p><b>Location:</b> Mahabaleshwar, Maharashtra</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>Location</h3>
+            <iframe src="https://maps.google.com/maps?q=mahabaleshwar&output=embed" width="100%" height="300" style="border-radius:10px;border:none;"></iframe>
+
+            <hr>
+
+            <h3>EMI Calculator</h3>
+
+            <input type="range" id="loanRange" min="100000" max="50000000" value="15000000">
+            <p>Loan: ₹ <span id="loanVal">15000000</span></p>
+
+            <input type="range" id="rateRange" min="5" max="15" value="8">
+            <p>Interest: <span id="rateVal">8</span>%</p>
+
+            <input type="range" id="yearRange" min="1" max="30" value="20">
+            <p>Tenure: <span id="yearVal">20</span> years</p>
+
+            <p id="emi2"></p>
+            <p id="total2"></p>
+
+            <hr>
+
+            <h3>Amenities</h3>
+            <p>✔ Private Garden ✔ Spacious Parking ✔ Modern Interiors ✔ Security ✔ Scenic Surroundings ✔ Premium Lifestyle</p>
+
+            <hr>
+
+            <h3>Project Description</h3>
+            <p>A premium villa featuring spacious interiors and modern comforts, crafted for a refined and peaceful lifestyle.
+            </p>
+
+        </div>
+
+        <!-- FLOOR -->
+       <div id="floor" class="section" style="display:none;">
+
+    <h2>Floor Plan</h2>
+
+    <div class="floor-scroll">
+
+        <div class="floor-block">
+            <h3>Villa Layout</h3>
+            <img src="images/heartstonegr.png" alt="Hearthstone Villa Floor Plan">
+        </div>
+
+        <div class="floor-block">
+            <img src="images/heartstone1.png" alt="Hearthstone Villa Floor Plan">
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- SIMILAR -->
+        <div class="section">
+            <h2>Similar Properties</h2>
+
+            <div class="cards">
+                <a href="Wildflower.html">
+                    <div class="card">
+                        <img src="images/Wildflower.jpeg" alt="Wildflower Villa">
+                        <div>
+                            <h4>Wildflower Villa</h4>
+                            <p>₹ 12 Cr</p>
+                        </div>
+                    </div>
+                </a>
+
+                 <a href="serendipity.html">
+                    <div class="card">
+                        <img src="images/Serendipity.jpeg" alt="Serendipity Villa">
+                        <div>
+                            <h4>Serendipity Villa</h4>
+                            <p>₹ 12 Cr</p>
+                        </div>
+                    </div>
+                </a>
+
+               
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>Enquire Now</h2>
+        <p style="margin-bottom:15px;">Get best deals & offers for Hearthstone Villa</p>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="text" placeholder="Phone Number">
+
+        <button>ENQUIRE NOW →</button>
+
+        <hr style="margin:20px 0;">
+
+        <h3>Why Contact Us?</h3>
+        <ul style="font-size:14px; line-height:1.8;">
+            <li>✔ Best Price Guarantee</li>
+            <li>✔ Free Site Visit</li>
+            <li>✔ Expert Guidance</li>
+        </ul>
+
+    </div>
+</div>
+
+<script>
+
+function showTab(tab, el){
+    document.getElementById('overview').style.display='none';
+    document.getElementById('floor').style.display='none';
+    document.getElementById(tab).style.display='block';
+
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function calcEMI2(){
+    let P = loanRange.value;
+    let r = rateRange.value / 1200;
+    let n = yearRange.value * 12;
+
+    let emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    let total = emi * n;
+
+    loanVal.innerText = P;
+    rateVal.innerText = rateRange.value;
+    yearVal.innerText = yearRange.value;
+
+    emi2.innerText = "Monthly EMI: ₹ " + Math.round(emi);
+    total2.innerText = "Total Interest: ₹ " + Math.round(total - P);
+}
+
+loanRange.oninput = rateRange.oninput = yearRange.oninput = calcEMI2;
+
+calcEMI2();
+
+</script>
+<script src="shared.js"></script>
+<script src="basera-add.js"></script>
+</body>
+</html>
